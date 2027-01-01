@@ -1,0 +1,230 @@
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
+
+@import '../../../../packages/admin-core/src/styles/admin-shell.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body,
+html {
+    --font-sans:
+        'Manrope', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 0 0% 3.9%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 3.9%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 3.9%;
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 0 0% 92.1%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 0 0% 96.1%;
+        --muted-foreground: 0 0% 39%;
+        --accent: 0 0% 96.1%;
+        --accent-foreground: 0 0% 9%;
+        --destructive: 0 84.2% 60.2%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 92.8%;
+        --input: 0 0% 89.8%;
+        --ring: 0 0% 3.9%;
+        --chart-1: 12 76% 61%;
+        --chart-2: 173 58% 39%;
+        --chart-3: 197 37% 24%;
+        --chart-4: 43 74% 66%;
+        --chart-5: 27 87% 67%;
+        --radius: 0.5rem;
+        --sidebar-background: 245 36% 11%;
+        --sidebar-foreground: 245 22% 84%;
+        --sidebar-primary: 263 85% 63%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 245 30% 18%;
+        --sidebar-accent-foreground: 0 0% 100%;
+        --sidebar-border: 246 28% 18%;
+        --sidebar-ring: 263 85% 63%;
+    }
+
+    .dark {
+        --background: 0 0% 3.9%;
+        --foreground: 0 0% 98%;
+        --card: 0 0% 3.9%;
+        --card-foreground: 0 0% 98%;
+        --popover: 0 0% 3.9%;
+        --popover-foreground: 0 0% 98%;
+        --primary: 0 0% 98%;
+        --primary-foreground: 0 0% 9%;
+        --secondary: 0 0% 14.9%;
+        --secondary-foreground: 0 0% 98%;
+        --muted: 0 0% 6.9%;
+        --muted-foreground: 0 0% 63.9%;
+        --accent: 0 0% 14.9%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 14.9%;
+        --input: 0 0% 14.9%;
+        --ring: 0 0% 83.1%;
+        --chart-1: 220 70% 50%;
+        --chart-2: 160 60% 45%;
+        --chart-3: 30 80% 55%;
+        --chart-4: 280 65% 60%;
+        --chart-5: 340 75% 55%;
+        --sidebar-background: 0 0% 7%;
+        --sidebar-foreground: 0 0% 95.9%;
+        --sidebar-primary: 360, 100%, 100%;
+        --sidebar-primary-foreground: 0 0% 100%;
+        --sidebar-accent: 0 0% 15.9%;
+        --sidebar-accent-foreground: 240 4.8% 95.9%;
+        --sidebar-border: 0 0% 15.9%;
+        --sidebar-ring: 217.2 91.2% 59.8%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-background font-sans text-foreground antialiased;
+    }
+}
+
+.admin-dashboard-canvas {
+    background-color: #f8f7fb;
+    --page-subtitle-color: #706e80;
+}
+
+.admin-dashboard-canvas h1[class~='text-[22px]'] {
+    font-size: 1.25rem;
+}
+
+.admin-dashboard-canvas h1.text-xl {
+    font-size: 1.125rem;
+}
+
+.admin-dashboard-canvas h1 + p {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--page-subtitle-color);
+}
+
+/* Only the settings fields scroll. The topbar and action row keep their own space. */
+.admin-dashboard-canvas:has(> .settings-editor) {
+    height: 100dvh;
+    min-height: 0;
+}
+
+.settings-surface {
+    box-shadow: var(--admin-card-shadow);
+}
+
+.settings-editor {
+    --admin-control-fill: #f1eff7;
+    --admin-control-fill-hover: #e9e6f3;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.settings-editor > main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+}
+
+.settings-editor > footer {
+    flex: none;
+    position: relative;
+    box-shadow: 0 -6px 24px rgb(36 24 68 / 5%);
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+:is(.settings-editor, .settings-overview) :is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid #7736ce;
+    outline-offset: 2px;
+}
+
+.settings-editor :is(input, textarea, select):enabled:hover {
+    --admin-control-fill: var(--admin-control-fill-hover);
+}
+
+.dark .admin-dashboard-canvas {
+    --page-subtitle-color: #aaa8ba;
+    background-color: #0d0b1a;
+}
+
+/* Borderless admin surfaces. Keep the 1px box so controls do not reflow. */
+body:has(.admin-dashboard-canvas) {
+    --admin-card-shadow: 0 1px 2px rgb(22 18 42 / 4%), 0 8px 22px rgb(42 32 78 / 5%);
+    --admin-control-fill: #f4f2f8;
+    --admin-control-fill-hover: #eceaf3;
+}
+
+body:has(.admin-dashboard-canvas)
+    [class~='border']:not([class*=' border-violet']):not([class^='border-violet']):not([class*=' border-red']):not(
+        [class^='border-red']
+    ):not([class*=' border-amber']):not([class^='border-amber']):not([class*=' border-green']):not([class^='border-green']):not(
+        [class*=' border-emerald']
+    ):not([class^='border-emerald']):not([class*=' border-white']):not([class^='border-white']):not(
+        [class*=' border-transparent']
+    ):not([class^='border-transparent']):not(:focus-visible) {
+    border-color: transparent;
+}
+
+body:has(.admin-dashboard-canvas)
+    :is(article, section, aside, nav, form, div)[class~='border'][class*='rounded'][class~='bg-white']:not(
+        [class*=' border-violet']
+    ):not([class^='border-violet']) {
+    box-shadow: var(--admin-card-shadow);
+}
+
+body:has(.admin-dashboard-canvas)
+    :is(input, textarea, select):not([type='checkbox']):not([type='radio']):not([type='color']):not([type='file']):not(
+        [type='hidden']
+    ):not([type='range']):not([class~='border-0']):not([class~='bg-transparent']) {
+    background-color: var(--admin-control-fill);
+    box-shadow: none;
+}
+
+body:has(.admin-dashboard-canvas)
+    :is(button, a, label)[class~='border']:is([class~='bg-white'], [class~='bg-background']):not([role='checkbox']) {
+    background-color: var(--admin-control-fill);
+}
+
+body:has(.admin-dashboard-canvas)
+    :is(button, a, label)[class~='border']:is([class~='bg-white'], [class~='bg-background']):not([role='checkbox']):hover {
+    background-color: var(--admin-control-fill-hover);
+}
+
+body:has(.admin-dashboard-canvas) [role='checkbox']:not([data-state='checked']):not([data-state='indeterminate']) {
+    border-color: transparent;
+    background-color: #e7e4ef;
+}
+
+body:has(.admin-dashboard-canvas) [role='checkbox'][data-state='checked'],
+body:has(.admin-dashboard-canvas) [role='checkbox'][data-state='indeterminate'] {
+    border-color: transparent;
+}
+
+.dark body:has(.admin-dashboard-canvas) {
+    --admin-card-shadow: 0 10px 24px rgb(0 0 0 / 22%);
+    --admin-control-fill: #221e38;
+    --admin-control-fill-hover: #2c2748;
+}
+
+.dark body:has(.admin-dashboard-canvas) [role='checkbox']:not([data-state='checked']):not([data-state='indeterminate']) {
+    background-color: #2c2748;
+}

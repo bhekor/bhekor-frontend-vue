@@ -1,0 +1,7 @@
+/public/build/
+/public/hot
+/node_modules
+/.vite/
+/coverage/
+/.env*
+!.env.example
