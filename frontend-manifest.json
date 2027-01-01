@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "branble-frontend-vue",
+  "frontend": "vue",
+  "version": "1.0.0",
+  "repository": "bhekor/bhekor-frontend-vue",
+  "release": {
+    "channel": "stable",
+    "tag": "v1.0.0"
+  },
+  "compatibility": {
+    "branble_api": "0.1.0",
+    "backend_contract": "1.0",
+    "backends": [
+      "php",
+      "rust",
+      "go"
+    ],
+    "framework_major": 3,
+    "inertia_adapter": "@inertiajs/vue3",
+    "node_minimum": "20.0.0"
+  },
+  "dependencies": {
+    "shared_packages": [
+      "packages/admin-core"
+    ],
+    "vendored_shared_packages": true,
+    "lockfile": "package-lock.json"
+  },
+  "integration": {
+    "source_directory": "resources",
+    "entry": "resources/js/app.ts",
+    "build_directory": "public/build",
+    "build_command": "npm run build",
+    "install_command": "npm ci --no-audit --no-fund"
+  }
+}

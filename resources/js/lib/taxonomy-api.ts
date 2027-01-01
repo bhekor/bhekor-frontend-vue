@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/taxonomy-api';
+export * from '../../../packages/admin-core/src/lib/taxonomy-api';

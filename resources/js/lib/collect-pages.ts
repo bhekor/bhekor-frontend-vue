@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/collect-pages';
+export * from '../../../packages/admin-core/src/lib/collect-pages';

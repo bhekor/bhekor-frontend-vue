@@ -1,1 +1,1 @@
-export * from '../../../../../../packages/admin-core/src/notifications/index';
+export * from '../../../../packages/admin-core/src/notifications/index';

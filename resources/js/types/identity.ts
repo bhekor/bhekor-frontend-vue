@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/types/identity';
+export * from '../../../packages/admin-core/src/types/identity';

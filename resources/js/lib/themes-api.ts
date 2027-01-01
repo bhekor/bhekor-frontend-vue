@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/themes-api';
+export * from '../../../packages/admin-core/src/lib/themes-api';

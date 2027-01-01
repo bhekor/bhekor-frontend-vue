@@ -1,1 +1,1 @@
-export * from '../../../../../../../packages/admin-core/src/notifications/integrations/inertia';
+export * from '../../../../../packages/admin-core/src/notifications/integrations/inertia';

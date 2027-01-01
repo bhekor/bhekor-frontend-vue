@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/media-api';
+export * from '../../../packages/admin-core/src/lib/media-api';

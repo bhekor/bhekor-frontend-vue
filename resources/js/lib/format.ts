@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/format';
+export * from '../../../packages/admin-core/src/lib/format';

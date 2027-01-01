@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/design-system-api';
+export * from '../../../packages/admin-core/src/lib/design-system-api';

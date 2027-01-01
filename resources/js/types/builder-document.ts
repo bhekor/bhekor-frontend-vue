@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/types/builder-document';
+export * from '../../../packages/admin-core/src/types/builder-document';

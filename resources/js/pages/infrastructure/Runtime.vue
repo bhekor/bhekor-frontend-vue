@@ -4,8 +4,8 @@ import { Cpu, RefreshCw } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { adminUrl } from '@/lib/admin-url';
-import { checkedTime, runtimeRows, type Infrastructure } from '../../../../../../packages/admin-core/src/lib/infrastructure';
-import '../../../../../../packages/admin-core/src/styles/infrastructure.css';
+import { checkedTime, runtimeRows, type Infrastructure } from '../../../../packages/admin-core/src/lib/infrastructure';
+import '../../../../packages/admin-core/src/styles/infrastructure.css';
 import Health from './Health.vue';
 
 defineProps<Infrastructure>();

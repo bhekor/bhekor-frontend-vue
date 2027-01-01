@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/admin-url';
+export * from '../../../packages/admin-core/src/lib/admin-url';

@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/datetime';
+export * from '../../../packages/admin-core/src/lib/datetime';

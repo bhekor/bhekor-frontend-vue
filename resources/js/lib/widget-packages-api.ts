@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/lib/widget-packages-api';
+export * from '../../../packages/admin-core/src/lib/widget-packages-api';

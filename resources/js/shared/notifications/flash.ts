@@ -1,1 +1,1 @@
-export * from '../../../../../../packages/admin-core/src/notifications/flash';
+export * from '../../../../packages/admin-core/src/notifications/flash';

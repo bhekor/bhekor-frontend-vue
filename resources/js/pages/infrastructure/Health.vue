@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Activity, CircleCheck, Database, Globe, HardDrive, TriangleAlert } from 'lucide-vue-next';
 import { computed } from 'vue';
-import { checkSummary, type HealthCheck } from '../../../../../../packages/admin-core/src/lib/infrastructure';
+import { checkSummary, type HealthCheck } from '../../../../packages/admin-core/src/lib/infrastructure';
 
 const props = defineProps<{ checks: HealthCheck[] }>();
 const icons = { website: Globe, database: Database, storage: HardDrive };

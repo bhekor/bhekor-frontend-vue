@@ -7,20 +7,20 @@ import tailwindcss from 'tailwindcss';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-    envDir: '../backend-php',
+    envDir: '.',
     build: { emptyOutDir: true },
     server: {
         fs: {
-            allow: [__dirname, path.resolve(__dirname, '../../packages/admin-core/src')].filter(existsSync),
+            allow: [__dirname, path.resolve(__dirname, './packages/admin-core/src')].filter(existsSync),
         },
     },
     plugins: [
         laravel({
             input: ['resources/js/app.ts', 'resources/css/dashboard-shortcut.css'],
-            publicDirectory: '../backend-php/public',
-            buildDirectory: 'build-vue',
-            hotFile: '../backend-php/public/vue.hot',
-            refresh: ['../backend-php/resources/views/app.blade.php'],
+            publicDirectory: 'public',
+            buildDirectory: 'build',
+            hotFile: 'public/hot',
+            refresh: ['resources/views/app.blade.php'],
         }),
         vue({
             template: {

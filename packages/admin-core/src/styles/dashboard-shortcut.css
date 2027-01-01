@@ -1,0 +1,140 @@
+#branble-dashboard-shortcut,
+#branble-dashboard-links {
+    all: initial;
+    --violet: linear-gradient(to right, #8b35f2, #711ee8);
+    --panel: hsl(245 36% 11%);
+    --edge: max(16px, env(safe-area-inset-bottom));
+    position: fixed;
+    left: max(16px, env(safe-area-inset-left));
+    box-sizing: border-box;
+    color: white;
+    font: 500 14px/20px Manrope, system-ui, sans-serif;
+    border: 1px solid rgb(255 255 255 / 12%);
+    box-shadow: 0 12px 36px #100d302e, 0 3px 10px #100d3026;
+}
+
+#branble-dashboard-shortcut {
+    display: grid;
+    place-items: center;
+    bottom: var(--edge);
+    z-index: 10000;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--violet);
+    cursor: pointer;
+}
+
+#branble-dashboard-shortcut:hover { filter: brightness(1.08); }
+#branble-dashboard-shortcut:has(+ :popover-open) { background: var(--panel); }
+#branble-dashboard-shortcut svg { grid-area: 1 / 1; }
+#branble-dashboard-shortcut:has(+ :popover-open) svg:first-child,
+#branble-dashboard-shortcut:not(:has(+ :popover-open)) svg:last-child { opacity: 0; }
+
+#branble-dashboard-shortcut::after {
+    content: attr(aria-label);
+    position: absolute;
+    left: calc(100% + 10px);
+    background: var(--panel);
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: 13px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+}
+#branble-dashboard-shortcut:is(:hover, :focus-visible):not(:has(+ :popover-open))::after { opacity: 1; }
+
+#branble-dashboard-links {
+    display: none;
+    bottom: calc(var(--edge) + 56px);
+    width: min(244px, 88vw);
+    max-height: calc(100dvh - var(--edge) - 76px);
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #8b35f288 transparent;
+    border-radius: 16px;
+    background: var(--panel);
+    padding: 10px;
+}
+
+#branble-dashboard-links:popover-open { display: block; }
+#branble-dashboard-links a {
+    all: unset;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    min-height: 38px;
+    margin: 2px 0;
+    border-radius: 9px;
+    color: #f0eef9;
+    cursor: pointer;
+}
+
+#branble-dashboard-links a:is(:hover, :focus-visible) { background: #ffffff14; color: white; }
+#branble-dashboard-links > a:first-child {
+    padding: 4px 6px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+    color: white;
+}
+#branble-dashboard-links img { width: 34px; height: 34px; border-radius: 9px; object-fit: contain; }
+#branble-dashboard-links strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#branble-dashboard-links > a:nth-child(2) { background: var(--violet); color: white; }
+#branble-dashboard-links > a:nth-child(2):hover { filter: brightness(1.1); }
+#branble-dashboard-links section {
+    all: unset;
+    display: block;
+    margin-top: 9px;
+    padding-top: 8px;
+    border-top: 1px solid #ffffff17;
+}
+#branble-dashboard-links section > span {
+    display: block;
+    margin: 0 12px 4px;
+    font: inherit;
+    font-size: 12px;
+    color: #b5b1ce;
+}
+#branble-dashboard-shortcut:focus-visible,
+#branble-dashboard-links a:focus-visible { outline: 2px solid #b79aff; outline-offset: 1px; }
+@media (pointer: coarse) {
+    #branble-dashboard-links a { min-height: 44px; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+    #branble-dashboard-shortcut { transition: transform 150ms ease, filter 150ms ease; }
+    #branble-dashboard-shortcut:hover { transform: translateY(-2px); }
+    #branble-dashboard-shortcut:active { transform: scale(.94); }
+    #branble-dashboard-shortcut svg { transition: opacity 140ms ease, transform 200ms ease-out; }
+    #branble-dashboard-shortcut:has(+ :popover-open) svg:first-child { transform: rotate(45deg) scale(.65); }
+    #branble-dashboard-shortcut:not(:has(+ :popover-open)) svg:last-child { transform: rotate(-45deg) scale(.65); }
+    #branble-dashboard-shortcut::after { transition: opacity 120ms ease; }
+    #branble-dashboard-links a { transition: background-color 120ms ease, color 120ms ease; }
+
+    #branble-dashboard-links {
+        transform-origin: 23px bottom;
+        opacity: 0;
+        transform: translateY(8px) scale(.96);
+        transition: opacity 140ms ease, transform 140ms ease,
+                    display 140ms allow-discrete, overlay 140ms allow-discrete;
+    }
+    #branble-dashboard-links:not(:popover-open) { pointer-events: none; }
+    #branble-dashboard-links:popover-open {
+        opacity: 1;
+        transform: none;
+        transition-duration: 200ms;
+        transition-timing-function: cubic-bezier(.2, .8, .2, 1);
+    }
+    @starting-style {
+        #branble-dashboard-links:popover-open {
+            opacity: 0;
+            transform: translateY(8px) scale(.96);
+        }
+    }
+}
+@media print {
+    #branble-dashboard-shortcut, #branble-dashboard-links:popover-open { display: none; }
+}

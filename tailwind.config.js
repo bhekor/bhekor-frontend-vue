@@ -3,7 +3,7 @@ import defaultTheme from 'tailwindcss/defaultTheme';
 /** @type {import('tailwindcss').Config} */
 export default {
     darkMode: ['class'],
-    content: ['./resources/js/**/*.{vue,js,ts}', '../../packages/admin-core/src/notifications/ui/**/*.ts'],
+    content: ['./resources/js/**/*.{vue,js,ts}', './packages/admin-core/src/notifications/ui/**/*.ts'],
     safelist: ['font-sans', 'antialiased'],
     theme: {
         extend: {

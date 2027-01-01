@@ -1,0 +1,248 @@
+/* Keep the admin viewport at its edges while allowing normal scrolling. */
+html,
+body {
+    overscroll-behavior: none;
+}
+
+.admin-sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(139 53 242 / 55%) transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-track {
+    margin-block: 0.5rem;
+    background: transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgb(139 53 242 / 55%);
+    background-clip: padding-box;
+    border: 1px solid transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgb(155 74 245 / 75%);
+    background-clip: padding-box;
+    border: 1px solid transparent;
+}
+
+.admin-sidebar-scroll::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+.dark .dashboard-topbar {
+    border-color: rgb(255 255 255 / 9%);
+    background: rgb(17 14 33 / 92%);
+}
+.dark .dashboard-search {
+    border-color: rgb(255 255 255 / 12%);
+    background: #19162d;
+    color: #a5a0bf;
+}
+.dark .dashboard-search input {
+    color: #f3f1fb;
+}
+.dark .dashboard-search input::placeholder {
+    color: #a5a0bf;
+}
+.dark .dashboard-search span {
+    border-color: rgb(255 255 255 / 12%);
+    color: #a5a0bf;
+}
+.dark .dashboard-topbar > div {
+    color: #dcd8ee;
+}
+.dark .dashboard-topbar > div > span {
+    border-color: rgb(255 255 255 / 12%);
+}
+.dark .dashboard-topbar > div button:hover,
+.dark .dashboard-topbar > div a:hover {
+    background: rgb(255 255 255 / 8%);
+}
+.dark .dashboard-topbar .text-slate-900,
+.dark .dashboard-topbar .text-slate-800 {
+    color: #f3f1fb;
+}
+.dark .dashboard-topbar .text-slate-500 {
+    color: #a5a0bf;
+}
+
+.dashboard-topbar .sidebar-toggle {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: #64748b;
+}
+.dashboard-topbar .sidebar-toggle:hover { background: #f5f3ff; }
+.dashboard-topbar .sidebar-toggle:focus-visible { outline: 2px solid #a78bfa; }
+.dark .dashboard-topbar .sidebar-toggle { color: #dcd8ee; }
+.dark .dashboard-topbar .sidebar-toggle:hover { background: rgb(255 255 255 / 8%); }
+
+/* Allow narrow editor toolbars to scroll without collapsing the brand or controls. */
+.editor-topbar {
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+}
+.editor-topbar > * { flex-shrink: 0; }
+
+/* Full-page sections fill the space left by the toolbar and breadcrumbs. */
+.admin-dashboard-canvas > .min-h-full {
+  min-height: auto;
+  flex-grow: 1;
+}
+
+.admin-runtime {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 10px;
+    background: rgb(255 255 255 / 4.5%);
+}
+.admin-runtime-link,
+.admin-runtime-toggle {
+    display: flex;
+    align-items: center;
+    min-height: 54px;
+    background: transparent;
+}
+.admin-runtime-link {
+    min-width: 0;
+    flex: 1;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px 12px;
+    text-align: left;
+}
+.admin-runtime[data-compact="true"] .admin-runtime-link {
+    justify-content: center;
+    padding-inline: 0;
+}
+.admin-runtime-dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 2px rgb(34 197 94 / 20%);
+}
+.admin-runtime-toggle {
+    justify-content: center;
+    flex: none;
+    width: 36px;
+    color: #ddd9ec;
+}
+.admin-runtime:hover,
+.admin-runtime:has(.admin-runtime-link[aria-current="page"], .admin-runtime-toggle[aria-expanded="true"]) {
+    background: rgb(255 255 255 / 8%);
+}
+.admin-runtime-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+    .admin-runtime-toggle svg { transition: transform 150ms; }
+}
+
+/* Account menus render inline in React and in a portal in Vue. */
+.admin-popup.account-popover,
+[role="menu"].account-popover {
+    width: min(18rem, calc(100vw - 1rem));
+    padding: 6px;
+    border: 1px solid rgb(99 80 146 / 14%);
+    border-radius: 14px;
+    background: white;
+    color: #29243c;
+    box-shadow: 0 12px 36px rgb(33 22 70 / 14%), 0 2px 6px rgb(33 22 70 / 6%);
+}
+.account-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+    padding: 12px;
+    border-radius: 9px;
+    background: #f6f4fd;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+}
+.account-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e9e2ff;
+    color: #6424bf;
+    font-weight: 700;
+}
+.account-avatar img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+.account-email {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+    color: #655f76;
+}
+.account-popover .account-action {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+}
+.account-popover .account-action:is(:hover, :focus-visible, [data-highlighted]) {
+    background: rgb(124 58 237 / 9%);
+    color: #6925cb;
+}
+.account-mode {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgb(120 112 148 / 12%);
+    font-size: 11px;
+    font-weight: 600;
+}
+.account-action[aria-pressed="true"] .account-mode {
+    background: #7334d6;
+    color: white;
+}
+.account-popover .account-divider {
+    margin: 4px 8px;
+    height: 1px;
+    background: rgb(131 116 165 / 20%);
+}
+.account-popover .account-logout { color: #ba2847; }
+.account-popover .account-logout:is(:hover, :focus-visible, [data-highlighted]) {
+    background: rgb(225 29 72 / 8%);
+    color: #a81e3d;
+}
+.dark .account-popover { background: #201d38; color: #f3f1fb; border-color: rgb(255 255 255 / 10%); }
+.dark .account-summary { background: #2c2748; }
+.dark .account-email { color: #bcb6d2; }
+.dark .account-popover .account-action:is(:hover, :focus-visible, [data-highlighted]) { color: #d4bcff; }
+.dark .account-popover .account-logout,
+.dark .account-popover .account-logout:is(:hover, :focus-visible, [data-highlighted]) { color: #ffa8ba; }

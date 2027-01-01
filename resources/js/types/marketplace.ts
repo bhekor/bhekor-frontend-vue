@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/types/marketplace';
+export * from '../../../packages/admin-core/src/types/marketplace';

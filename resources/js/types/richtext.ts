@@ -1,1 +1,1 @@
-export * from '../../../../../packages/admin-core/src/types/richtext';
+export * from '../../../packages/admin-core/src/types/richtext';
