@@ -49,7 +49,7 @@ const MAX_PACKAGE_HINT = '50 MB';
 
 const step = ref<FlowStep>('select');
 const file = ref<File | null>(null);
-const activateOnInstall = ref(true);
+const activateOnInstall = ref(false);
 const dragging = ref(false);
 const uploadPercent = ref(0);
 const errorMessage = ref<string | null>(null);
@@ -112,7 +112,7 @@ function resetState() {
     abortController.value = null;
     step.value = 'select';
     file.value = null;
-    activateOnInstall.value = Boolean(props.canActivate);
+    activateOnInstall.value = false;
     dragging.value = false;
     uploadPercent.value = 0;
     errorMessage.value = null;
@@ -457,7 +457,7 @@ onBeforeUnmount(() => {
                         <span>
                             <span class="block text-[13px] font-semibold text-[#171626]">Activate after install</span>
                             <span class="mt-0.5 block text-[12px] text-slate-500">
-                                Replaces the current active theme. You can activate later from the theme details page.
+                                Leave unchecked to keep your current theme live. The first theme activates automatically.
                             </span>
                         </span>
                     </label>

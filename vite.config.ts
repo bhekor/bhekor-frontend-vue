@@ -6,8 +6,11 @@ import { existsSync } from 'node:fs';
 import tailwindcss from 'tailwindcss';
 import { defineConfig } from 'vite';
 
+// Only the master checkout has the selector and its validator. Release builds stay local.
+const master = existsSync('../backend-php/bootstrap/MasterFrontend.php') && existsSync('../../scripts/check-master-vite.mjs');
+
 export default defineConfig({
-    envDir: '.',
+    envDir: master ? '../backend-php' : '.',
     build: { emptyOutDir: true },
     server: {
         fs: {
@@ -17,10 +20,10 @@ export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/js/app.ts', 'resources/css/dashboard-shortcut.css'],
-            publicDirectory: 'public',
-            buildDirectory: 'build',
-            hotFile: 'public/hot',
-            refresh: ['resources/views/app.blade.php'],
+            publicDirectory: master ? '../backend-php/public' : 'public',
+            buildDirectory: master ? 'build-vue' : 'build',
+            hotFile: master ? '../backend-php/public/vue.hot' : 'public/hot',
+            refresh: [master ? '../backend-php/resources/views/app.blade.php' : 'resources/views/app.blade.php'],
         }),
         vue({
             template: {

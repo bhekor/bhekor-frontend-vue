@@ -14,7 +14,6 @@ import {
     activateTheme,
     compareThemeResource,
     createChildTheme,
-    deactivateTheme,
     executeStarterImport,
     exportChildThemeUrl,
     getTheme,
@@ -53,7 +52,6 @@ import {
     PanelTop,
     Palette,
     Pencil,
-    Power,
     RefreshCw,
     ShieldCheck,
     Smartphone,
@@ -222,32 +220,6 @@ async function activate() {
     } catch (err) {
         error.value = err instanceof ApiClientError ? err.message : 'Activation failed.';
         notifyApiError(err, { fallback: 'Activation failed.', dedupeKey: 'theme-activate' });
-    } finally {
-        acting.value = false;
-    }
-}
-
-async function deactivate() {
-    if (!theme.value || !canActivateThemes.value || !theme.value.is_active) {
-        return;
-    }
-    if (
-        !confirm(
-            `Deactivate “${theme.value.name}”? The public site will fall back to CMS defaults (templates and design tokens) until another theme is activated.`,
-        )
-    ) {
-        return;
-    }
-    acting.value = true;
-    error.value = null;
-    flash.value = null;
-    try {
-        theme.value = await deactivateTheme(theme.value.id);
-        compatibility.value = theme.value.compatibility ?? compatibility.value;
-        showFlash(`“${theme.value.name}” was deactivated.`, 'Theme deactivated');
-    } catch (err) {
-        error.value = err instanceof ApiClientError ? err.message : 'Deactivation failed.';
-        notifyApiError(err, { fallback: 'Deactivation failed.', dedupeKey: 'theme-deactivate' });
     } finally {
         acting.value = false;
     }
@@ -432,7 +404,7 @@ async function uninstall() {
         return;
     }
     if (theme.value.is_active) {
-        error.value = 'Deactivate this theme before uninstalling it.';
+        error.value = 'Activate another theme before uninstalling this one.';
         return;
     }
     if (!confirm('Uninstall this theme? Package files, templates, content areas, settings, and related records will be permanently removed. Site pages, posts, and menus are not deleted.')) {
@@ -542,15 +514,6 @@ onMounted(() => {
                             <CheckCircle2 class="mr-2 size-[17px]" />Activate Theme
                         </Button>
                         <Button
-                            v-if="canActivateThemes && theme?.is_active"
-                            variant="outline"
-                            class="h-11 rounded-[10px] border-[#ded9eb] bg-white px-4 text-[13px]"
-                            :disabled="acting"
-                            @click="deactivate"
-                        >
-                            <Power class="mr-2 size-[17px]" />Deactivate
-                        </Button>
-                        <Button
                             v-if="theme"
                             variant="outline"
                             class="h-11 rounded-[10px] border-[#ded9eb] bg-white px-4 text-[13px]"
@@ -591,7 +554,7 @@ onMounted(() => {
                             variant="outline"
                             class="h-11 rounded-[10px] border-red-200 bg-white px-4 text-[13px] text-red-600 hover:bg-red-50"
                             :disabled="acting || theme.is_active"
-                            :title="theme.is_active ? 'Deactivate this theme before uninstalling it.' : undefined"
+                            :title="theme.is_active ? 'Activate another theme before uninstalling this one.' : undefined"
                             @click="uninstall"
                         >
                             <Trash2 class="mr-2 size-[17px]" />Uninstall
@@ -1052,15 +1015,6 @@ onMounted(() => {
                                         @click="activate"
                                     >
                                         <CheckCircle2 class="size-[18px]" />Activate Theme
-                                        <ChevronRight class="ml-auto size-4" />
-                                    </button>
-                                    <button
-                                        v-if="canActivateThemes && theme.is_active"
-                                        class="flex h-10 w-full items-center gap-3 text-left text-[13px] font-semibold hover:text-violet-700"
-                                        :disabled="acting"
-                                        @click="deactivate"
-                                    >
-                                        <Power class="size-[18px]" />Deactivate
                                         <ChevronRight class="ml-auto size-4" />
                                     </button>
                                     <button

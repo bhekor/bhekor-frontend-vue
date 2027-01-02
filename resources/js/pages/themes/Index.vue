@@ -10,7 +10,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { adminUrl } from '@/lib/admin-url';
 import { ApiClientError } from '@/lib/api';
 import { collectPages } from '@/lib/collect-pages';
-import { activateTheme, deactivateTheme, listThemes, uninstallTheme } from '@/lib/themes-api';
+import { activateTheme, listThemes, uninstallTheme } from '@/lib/themes-api';
 import { toast } from '@/shared/notifications';
 import type { ThemeInstallResult, ThemePackage } from '@/types/themes';
 import { Head, Link, router } from '@inertiajs/vue3';
@@ -29,7 +29,6 @@ import {
     MoreHorizontal,
     Palette,
     Pencil,
-    Power,
     Search,
     ShoppingCart,
     Trash2,
@@ -150,31 +149,6 @@ async function activate(id: string) {
         }
     } else {
         showNotice('Theme activation will be available when the marketplace is connected.', 'info', 'Coming soon');
-    }
-}
-
-async function deactivate(id: string) {
-    const item = currentItems.value.find((t) => t.id === id);
-    if (!item || !canActivateThemes.value) {
-        return;
-    }
-    if (
-        !confirm(
-            `Deactivate “${item.name}”? The public site will fall back to CMS defaults (templates and design tokens) until another theme is activated.`,
-        )
-    ) {
-        return;
-    }
-    actingId.value = id;
-    try {
-        await deactivateTheme(id);
-        await load();
-        showNotice(`“${item.name}” was deactivated.`, 'success', 'Theme deactivated');
-    } catch (err) {
-        error.value = err instanceof ApiClientError ? err.message : 'Deactivation failed.';
-        toast.error(error.value);
-    } finally {
-        actingId.value = null;
     }
 }
 
@@ -424,15 +398,9 @@ onMounted(() => void load());
                                                     ><CheckCircle2 class="size-3.5" />{{
                                                         actingId === theme.id ? 'Activating…' : 'Activate theme'
                                                     }}</DropdownMenuItem
-                                                ><DropdownMenuItem
-                                                    v-if="theme.active && canActivateThemes"
-                                                    class="cursor-pointer rounded-[8px] px-3 py-2 text-xs focus:bg-violet-50"
-                                                    :disabled="actingId === theme.id"
-                                                    @select="deactivate(theme.id)"
-                                                    ><Power class="mr-1.5 size-3.5" />Deactivate</DropdownMenuItem
                                                 ><template v-if="canDeleteThemes"
                                                     ><DropdownMenuSeparator class="my-1 bg-[#efeaf8]" /><DropdownMenuItem
-                                                        v-if="!theme.active && canActivateThemes"
+                                                        v-if="!theme.active"
                                                         class="cursor-pointer rounded-[8px] px-3 py-2 text-xs text-red-600 focus:bg-red-50 focus:text-red-600"
                                                         :disabled="actingId === theme.id"
                                                         @select="remove(theme.id)"
@@ -442,7 +410,7 @@ onMounted(() => void load());
                                                         class="cursor-pointer rounded-[8px] px-3 py-2 text-xs text-red-600/70 focus:bg-red-50 focus:text-red-600"
                                                         @select="
                                                             showNotice(
-                                                                'Deactivate this theme before uninstalling it.',
+                                                                'Activate another theme before uninstalling this one.',
                                                                 'warning',
                                                                 'Uninstall blocked',
                                                             )
